@@ -109,6 +109,16 @@
             <tbody></tbody>
           </table>
         </div>
+        <details id="not-counted" hidden>
+          <summary id="not-counted-title"></summary>
+          <p class="muted">Only records that ended in a claim or a death are shown as runs. These were read but are not runs:</p>
+          <div class="tablewrap">
+            <table id="not-counted-list">
+              <thead><tr><th>When</th><th class="text">What it is</th><th>Delves cleared</th><th>Plugin</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
         <h3 class="run-title" id="run-title"></h3>
         <div class="tiles" id="run-tiles"></div>
         <div class="two">
@@ -217,7 +227,7 @@
   </details>
 
   <footer class="muted">
-    <p>Drop rates and item names are from the <a href="https://oldschool.runescape.wiki" rel="noopener noreferrer">Old School RuneScape Wiki</a>, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">CC BY-SA</a>. Data comes from the Boss Lab plugin for <a href="https://runelite.net" rel="noopener noreferrer">RuneLite</a>.</p>
+    <p>Drop rates, item names and images are from the <a href="https://oldschool.runescape.wiki" rel="noopener noreferrer">Old School RuneScape Wiki</a>, used under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" rel="noopener noreferrer">CC BY-NC-SA</a>. The images are Jagex's artwork, copied here rather than loaded from the wiki. Data comes from the Boss Lab plugin for <a href="https://runelite.net" rel="noopener noreferrer">RuneLite</a>.</p>
     <p>A fan project, free and non-commercial. Not affiliated with or endorsed by Jagex. Old School RuneScape is a trademark of Jagex Ltd.</p>
     <p id="version-line"></p>
   </footer>

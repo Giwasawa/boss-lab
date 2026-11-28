@@ -23,7 +23,8 @@ everything" removes it.
 The page is built to hold to that:
 
 - a Content-Security-Policy that allows only the page's own files
-- no libraries from other sites: there are none at all, the charts are drawn by hand
+- no libraries, fonts or images from other sites: the charts are drawn by hand and the
+  icons are served from here
 - pasted data is parsed line by line, checked field by field, and written to the page
   as text only
 
@@ -62,7 +63,11 @@ To look at the page locally: `cd site && python3 -m http.server`, then open
 
 Drop rates, item names and tradeability from the
 [Old School RuneScape Wiki](https://oldschool.runescape.wiki), available under
-[CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
+[CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+
+The images in `site/img/` are Old School RuneScape artwork, the property of Jagex Ltd,
+copied from the wiki and scaled down. They are not covered by this repository's BSD
+licence; see `site/img/CREDITS.txt`.
 
 A fan project, free and non-commercial. Not affiliated with or endorsed by Jagex.
 Old School RuneScape is a trademark of Jagex Ltd. BSD 2-Clause licensed.

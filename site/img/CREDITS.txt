@@ -1,0 +1,19 @@
+The images in this folder are not covered by this repository's BSD licence.
+
+They are item and monster images from Old School RuneScape, copied from the
+Old School RuneScape Wiki (https://oldschool.runescape.wiki) and scaled down:
+
+  cloth.png      Mokhaiotl cloth
+  eye.png        Eye of Ayak (uncharged)
+  treads.png     Avernic treads
+  pet.png        Dom
+  coins.png      Coins
+  doom.png       Doom of Mokhaiotl
+  stopwatch.png  Giant stopwatch
+  skull.png      Skull
+
+Old School RuneScape and its artwork are the property of Jagex Ltd. The wiki makes
+its content available under CC BY-NC-SA 3.0
+(https://creativecommons.org/licenses/by-nc-sa/3.0/). They are used here in a free,
+non-commercial fan project, and are served from this site rather than loaded from
+the wiki.

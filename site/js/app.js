@@ -205,9 +205,11 @@ function takeTexts(texts, opts) {
   state.sample = sample;
   const added = mergeRecords(state.records, incoming);
   const already = incoming.length - added;
+  const isRun = (r) => (r.outcome === 'claim' || r.outcome === 'death') && r.boundaries.length;
+  const runs = state.records.filter(isRun).length;
   let msg = sample ? 'Showing invented sample runs. Paste your own data to replace them.'
-    : 'Added ' + plural(added, 'run') + '.';
-  if (!sample && already) msg += ' ' + plural(already, 'run') + ' already here.';
+    : 'Read ' + plural(incoming.length, 'record') + ', ' + added + ' new. Now showing ' + plural(runs, 'run')
+      + (state.records.length - runs ? ', with ' + plural(state.records.length - runs, 'record') + ' not counted as runs (listed under Your runs).' : '.');
   if (refused) msg += ' ' + plural(refused, 'line') + ' skipped as not run records.';
   say(msg, false);
   state.runId = null;
@@ -291,11 +293,12 @@ function refresh() {
 }
 
 // ---------------------------------------------------------------- drawing
-function tile(label, big, sub, cls) {
+function tile(label, big, sub, cls, icon) {
   return h('div', { class: 'tile' },
     h('span', { class: 'lbl' }, label),
     h('span', { class: 'big' + (cls ? ' ' + cls : '') }, big),
-    sub ? h('span', { class: 'sub' }, sub) : null);
+    sub ? h('span', { class: 'sub' }, sub) : null,
+    icon ? h('img', { class: 'tile-icon' + (icon[2] ? ' ' + icon[2] : ''), src: 'img/' + icon[0] + '.png', alt: icon[1], width: 72, height: 72, loading: 'lazy' }) : null);
 }
 
 function legend(el, entries) {
@@ -347,7 +350,7 @@ function renderHeader(v) {
   const bits = [];
   if (rows.length) bits.push(plural(rows.length, 'run') + ' logged by the plugin, ' + when(rows[rows.length - 1].started_at) + ' to ' + when(rows[0].started_at));
   const skipped = v.tables.totals[0].skipped;
-  if (skipped) bits.push(plural(skipped, 'record') + ' not counted (no claim or death)');
+  if (skipped) bits.push(plural(skipped, 'record') + ' not counted as runs, listed under Your runs');
   sub.textContent = bits.join(' · ');
 }
 
@@ -373,19 +376,19 @@ function renderTiles(v) {
     const earned = claims.reduce((a, r) => a + r.loot, 0);
     const supplies = rows.reduce((a, r) => a + r.supplies, 0);
     const fees = rows.reduce((a, r) => a + r.death_fee, 0);
-    el.append(tile('Total earned', gp(earned), plural(claims.length, 'chest') + ' claimed, in plugin runs'));
-    el.append(tile('Total spent', gp(supplies + fees), 'Supplies ' + gp(supplies) + ' · gravestone fees ' + gp(fees), 'neg'));
+    el.append(tile('Total earned', gp(earned), plural(claims.length, 'chest') + ' claimed, in plugin runs', null, ['coins', 'Coins']));
+    el.append(tile('Total spent', gp(supplies + fees), 'Supplies ' + gp(supplies) + ' · gravestone fees ' + gp(fees), 'neg', ['coins', 'Coins', 'spent']));
   } else {
-    el.append(tile('Total earned', '—', 'Needs runs logged by the plugin'));
-    el.append(tile('Total spent', '—', 'Needs runs logged by the plugin'));
+    el.append(tile('Total earned', '—', 'Needs runs logged by the plugin', null, ['coins', 'Coins']));
+    el.append(tile('Total spent', '—', 'Needs runs logged by the plugin', null, ['coins', 'Coins', 'spent']));
   }
-  el.append(tile('Runs (delve 1 clears)', int(s.runs), state.baseline ? plural(rows.length, 'run') + ' logged by the plugin' : null));
-  el.append(tile('Delve 7 clears', int(s.d7)));
-  el.append(tile('Delve 8 clears', int(s.d8)));
-  el.append(tile('Delve 8+ clears', int(s.d8p), 'Deep delves past 8, at the best rates'));
+  el.append(tile('Runs (delve 1 clears)', int(s.runs), state.baseline ? plural(rows.length, 'run') + ' logged by the plugin' : null, null, ['doom', 'Doom of Mokhaiotl']));
+  el.append(tile('Delve 7 clears', int(s.d7), null, null, ['skull', 'Skull']));
+  el.append(tile('Delve 8 clears', int(s.d8), null, null, ['skull', 'Skull', 'red']));
+  el.append(tile('Delve 8+ clears', int(s.d8p), 'Deep delves past 8, at the best rates', null, ['skull', 'Skull', 'deep']));
   const full = v.tables.totals[0].full_run_pb;
   el.append(tile('PBs for delves 1 to 7 added up', mmss(s.pb17),
-    '1 to 8: ' + mmss(s.pb18) + (full !== null ? ' · best 1 to 8 in one run: ' + mmss(full) : '')));
+    '1 to 8: ' + mmss(s.pb18) + (full !== null ? ' · best 1 to 8 in one run: ' + mmss(full) : ''), null, ['stopwatch', 'Stopwatch']));
 }
 
 function renderDrops(v) {
@@ -395,7 +398,7 @@ function renderDrops(v) {
     const r = v.odds.board[i];
     const got = r.owned > 0;
     el.append(h('div', { class: 'item' + (got ? ' got' : '') },
-      h('span', { class: 'badge', 'aria-hidden': 'true' }, u.name.charAt(0)),
+      h('img', { class: 'item-icon', src: 'img/' + u.key + '.png', alt: '', width: 72, height: 72, loading: 'lazy' }),
       h('span', { class: 'lbl' }, r.target),
       h('span', { class: 'big' }, pct(r.chance)),
       h('span', { class: 'sub' }, got ? 'for your ' + r.copy : 'for your first'),
@@ -464,8 +467,9 @@ function potion(name, qty) {
 
 function renderRuns(v) {
   const rows = v.tables.run_summary;
+  renderNotCounted();
   $('runs-body').hidden = !rows.length;
-  $('runs-chip').textContent = state.sample ? 'Sample data' : plural(rows.length, 'run');
+  $('runs-chip').textContent = state.sample ? 'Sample data' : plural(rows.length, 'run') + ', newest first';
   $('runs-chip').className = 'chip' + (state.sample ? ' next' : '');
   if (!rows.length) {
     $('runs-note').textContent = 'No plugin runs loaded yet. Paste your run data above to see each run broken down.';
@@ -501,6 +505,30 @@ function renderRuns(v) {
     body.append(tr);
   }
   renderRun(v, rows.find((r) => r.run_id === state.runId));
+}
+
+/** Why a record is not shown as a run, in words. */
+function whyNotCounted(r) {
+  if (!r.boundaries.length) return 'Entered and left before any delve was fought';
+  if (r.outcome === 'unknown' && /^0\.2\./.test(r.plugin_version || '')) return 'Leftover record plugin 0.2.1 wrote after a claim';
+  if (r.boundaries.every((b) => b.result === 'left')) return 'Left during delve ' + r.boundaries[0].index + ' without clearing it';
+  return 'Ended without a claim or a death (logged out or left)';
+}
+
+/** Every record that is not a run, so nothing a player loaded goes missing silently. */
+function renderNotCounted() {
+  const rest = state.records
+    .filter((r) => (r.outcome !== 'claim' && r.outcome !== 'death') || !r.boundaries.length)
+    .sort((a, b) => (a.started_at < b.started_at ? 1 : -1));
+  $('not-counted').hidden = !rest.length;
+  if (!rest.length) return;
+  $('not-counted-title').textContent = plural(rest.length, 'record') + ' not counted as ' + (rest.length === 1 ? 'a run' : 'runs');
+  const body = clear($('not-counted-list').tBodies[0]);
+  for (const r of rest) {
+    const cleared = r.boundaries.filter((b) => b.result === 'cleared').length;
+    body.append(h('tr', null, h('td', null, when(r.started_at)), h('td', { class: 'text note' }, whyNotCounted(r)),
+      h('td', null, String(cleared)), h('td', null, r.plugin_version || '—')));
+  }
 }
 
 function renderRun(v, r) {

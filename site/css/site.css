@@ -80,6 +80,13 @@ details > p { max-width: 72ch; line-height: 1.55; margin-top: var(--gap-sm); }
 .big.small { font-size: 1.25rem; }
 .lbl { color: var(--rs-gold); font-size: 0.9rem; font-weight: 700; }
 .sub { color: var(--rs-muted); font-size: 0.85rem; }
+.tile-icon, .item-icon { width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.7)); }
+.tile-icon { order: 99; align-self: end; margin-top: var(--gap-sm); }
+.tile-icon.spent { filter: grayscale(0.85) brightness(0.8) drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.7)); }
+.tile-icon.red { filter: sepia(1) saturate(6) hue-rotate(-35deg) drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.7)); }
+.tile-icon.deep { filter: sepia(1) saturate(6) hue-rotate(-35deg) drop-shadow(0 0 8px rgba(224, 68, 42, 0.8)) drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.7)); }
+.item-icon { filter: grayscale(0.9) brightness(0.65) drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.7)); opacity: 0.6; }
+.item.got .item-icon { filter: drop-shadow(0 0 10px rgba(255, 152, 31, 0.55)) drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.7)); opacity: 1; }
 .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--gap-md); }
 .item.got { box-shadow: 0 0 0 1px #000, 0 0 0 3px rgba(63, 209, 63, 0.35), inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
 .badge { width: 64px; height: 64px; display: grid; place-items: center; font-weight: 700; font-size: 1.5rem; color: var(--rs-muted); border: 2px dashed var(--rs-edge-hi); border-radius: 50%; }
@@ -94,7 +101,7 @@ details > p { max-width: 72ch; line-height: 1.55; margin-top: var(--gap-sm); }
 
 /* tables */
 .tablewrap { overflow-x: auto; max-width: 100%; background: rgba(0, 0, 0, 0.25); border: 2px solid; border-color: var(--rs-edge-lo) var(--rs-edge-hi) var(--rs-edge-hi) var(--rs-edge-lo); border-radius: 4px; }
-.tablewrap.tall { max-height: 340px; overflow-y: auto; }
+.tablewrap.tall { max-height: 560px; overflow-y: auto; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid rgba(255, 225, 160, 0.08); white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; }

@@ -5,7 +5,7 @@
 // network first so a new version shows up straight away, and fall back to the cache
 // when there is no connection.
 
-const CACHE = 'boss-lab-site-v1';
+const CACHE = 'boss-lab-site-v2';
 const FILES = [
   './',
   'index.html',
@@ -22,6 +22,14 @@ const FILES = [
   'js/bosses/doom-of-mokhaiotl/tables.js',
   'data/doom-of-mokhaiotl.json',
   'sample/doom-of-mokhaiotl.txt',
+  'img/cloth.png',
+  'img/eye.png',
+  'img/treads.png',
+  'img/pet.png',
+  'img/coins.png',
+  'img/doom.png',
+  'img/skull.png',
+  'img/stopwatch.png',
 ];
 
 self.addEventListener('install', (event) => {
