@@ -1,0 +1,63 @@
+name: Site
+
+# Publishes site/ to GitHub Pages. The deploy only runs if the JavaScript engine the
+# page uses still agrees with the Python reference on every test case.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'engine/**', 'tools/**', 'bosses/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Parity tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install -r engine/requirements.txt
+      - name: Site data is in step with the boss spec
+        run: python tools/build_site_data.py --check
+      - name: JavaScript engine agrees with the Python reference
+        run: python -m unittest engine.tests.test_site_parity -v
+      - name: The page loads nothing but its own files
+        run: |
+          if grep -rnE 'innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|XMLHttpRequest|WebSocket|sendBeacon' site/js site/sw.js \
+              | grep -v 'There is no innerHTML'; then
+            echo "the site must not build HTML from strings or open other connections"; exit 1
+          fi
+          if grep -rnoE "(src|href)=\"https?://[^\"]+\"" site/index.html | grep -vE 'href="https://(oldschool\.runescape\.wiki|creativecommons\.org|runelite\.net)'; then
+            echo "the page must not load anything from another site"; exit 1
+          fi
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Leave the tests out of what is published
+        run: rm -rf site/tests
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

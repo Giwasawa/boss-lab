@@ -1,0 +1,47 @@
+# Display names for items a Doom run log can mention, beyond the drop table.
+#
+# A run log carries item ids and prices but not names. The drop table in spec.yaml
+# names the loot; this names the supplies players bring. An id missing from both is
+# shown as "Item <id>", so a gap is visible rather than wrong.
+#
+# Names as RuneLite and the game show them. Potions are logged against their 4-dose
+# id and counted in doses. Categories group the supplies table on the dashboard.
+items:
+  # potions
+  31650: { name: Armadyl brew(4), category: Potions }
+  6685:  { name: Saradomin brew(4), category: Potions }
+  6687:  { name: Saradomin brew(3), category: Potions }
+  6689:  { name: Saradomin brew(2), category: Potions }
+  6691:  { name: Saradomin brew(1), category: Potions }
+  3024:  { name: Super restore(4), category: Potions }
+  3026:  { name: Super restore(3), category: Potions }
+  3028:  { name: Super restore(2), category: Potions }
+  3030:  { name: Super restore(1), category: Potions }
+  2434:  { name: Prayer potion(4), category: Potions }
+  2444:  { name: Ranging potion(4), category: Potions }
+  169:   { name: Ranging potion(3), category: Potions }
+  171:   { name: Ranging potion(2), category: Potions }
+  173:   { name: Ranging potion(1), category: Potions }
+  23733: { name: Divine ranging potion(4), category: Potions }
+  23736: { name: Divine ranging potion(3), category: Potions }
+  23739: { name: Divine ranging potion(2), category: Potions }
+  23742: { name: Divine ranging potion(1), category: Potions }
+  29824: { name: Extended anti-venom+(4), category: Potions }
+  29827: { name: Extended anti-venom+(3), category: Potions }
+  29830: { name: Extended anti-venom+(2), category: Potions }
+  29833: { name: Extended anti-venom+(1), category: Potions }
+  # food
+  385:   { name: Shark, category: Food }
+  13441: { name: Anglerfish, category: Food }
+  3144:  { name: Cooked karambwan, category: Food }
+  7218:  { name: Summer pie, category: Food }
+  7220:  { name: Half a summer pie, category: Food }
+  # ammunition and runes
+  21326: { name: Amethyst arrow, category: Ammo }
+  566:   { name: Soul rune, category: Runes }
+  565:   { name: Blood rune, category: Runes }
+  554:   { name: Fire rune, category: Runes }
+  # other
+  8013:  { name: Teleport to house, category: Other }
+  2313:  { name: Pie dish, category: Other }
+  6512:  { name: Unidentified item, category: Other }

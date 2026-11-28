@@ -1,0 +1,21 @@
+[
+  {"name": "plugin 0.2.1, no baseline", "files": ["site/tests/fixtures/runs-0.2.1.jsonl"], "baseline": null},
+  {"name": "plugin 0.3.0, no baseline", "files": ["site/tests/fixtures/runs-0.3.0.jsonl"], "baseline": null},
+  {"name": "plugin 0.3.1, no baseline", "files": ["site/tests/fixtures/runs-0.3.1.jsonl"], "baseline": null},
+  {"name": "every version together, on top of a scoreboard",
+   "files": ["site/tests/fixtures/runs-0.2.1.jsonl", "site/tests/fixtures/runs-0.3.0.jsonl",
+             "site/tests/fixtures/runs-0.3.1.jsonl", "site/tests/fixtures/runs-0.3.0.jsonl"],
+   "baseline": {"as_of": "2026-11-28T00:00:00Z", "c": [143, 142, 135, 120, 101, 80, 52, 19], "c8p": 14,
+                "pb": ["0:35", "0:43", "1:14", "1:15", "1:32", "1:37", "2:05", "1:44", "2:10"],
+                "uniques": [{"item": "treads", "delve": 7}, {"item": "pet", "delve": null}]}},
+  {"name": "the sample month, no baseline", "files": ["site/sample/doom-of-mokhaiotl.txt"], "baseline": null},
+  {"name": "the sample month, scoreboard taken half way through",
+   "files": ["site/sample/doom-of-mokhaiotl.txt"],
+   "baseline": {"as_of": "2026-11-05T00:00:00Z", "c": [60, 58, 51, 44, 30, 21, 9, 2], "c8p": 0,
+                "pb": ["0:40", "0:47", "1:10", "1:18", "1:30", "1:36", "1:50", "-"],
+                "uniques": []}},
+  {"name": "a scoreboard and no runs at all", "files": [],
+   "baseline": {"as_of": "2026-11-05T00:00:00Z", "c": [300, 298, 290, 270, 240, 200, 150, 90], "c8p": 40,
+                "pb": ["0:38", "0:44", "1:05", "1:12", "1:20", "1:28", "1:40", "1:45", "1:50"],
+                "uniques": [{"item": "cloth", "delve": 5}, {"item": "cloth", "delve": 8}, {"item": "eye", "delve": 6}]}}
+]

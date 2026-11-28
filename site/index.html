@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Drop odds, drymometer, personal bests and a per-run breakdown for Doom of Mokhaiotl, from your own Boss Lab run data. Everything runs in your browser.">
+<title>Boss Lab: Doom of Mokhaiotl</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<main class="dt" id="app">
+  <header id="top">
+    <h1>Doom Delve Tracker</h1>
+    <p class="lede" id="headline">Your Doom of Mokhaiotl runs, from the Boss Lab plugin: drop odds, how dry you are, personal bests, and where each run's time and money went.</p>
+    <p class="muted" id="headline-sub"></p>
+  </header>
+
+  <section class="panel" id="input" aria-labelledby="input-title">
+    <div class="head-row">
+      <h2 id="input-title">Your run data</h2>
+      <span class="chip" id="data-chip">Nothing loaded</span>
+    </div>
+    <ol class="steps" id="howto">
+      <li>In RuneLite, open the <b>Boss Lab</b> side panel.</li>
+      <li>Click <b>Copy run data</b>.</li>
+      <li>Come back here and click <b>Paste run data</b>, or press Ctrl+V anywhere on this page.</li>
+    </ol>
+    <div class="actions">
+      <button type="button" class="btn primary" id="btn-paste">Paste run data</button>
+      <button type="button" class="btn" id="btn-files">Choose files</button>
+      <button type="button" class="btn" id="btn-folder" hidden>Pick the log folder</button>
+      <button type="button" class="btn" id="btn-sample">Try with sample data</button>
+      <input type="file" id="file-input" multiple accept=".jsonl,.gz,.txt,.json,text/plain,application/json" hidden>
+    </div>
+    <p class="muted" id="drop-hint">You can also drop the plugin's log files here (runs-YYYY-MM.jsonl, several at once). Loading more adds to what is here; a run is never counted twice.</p>
+    <details id="paste-box">
+      <summary>Paste into a box instead</summary>
+      <textarea id="paste-area" rows="4" spellcheck="false" autocomplete="off" aria-label="Run data copied from the plugin"></textarea>
+      <div class="actions"><button type="button" class="btn" id="btn-load-text">Load what I pasted</button></div>
+    </details>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="privacy">
+      <p><b>Nothing leaves your browser.</b> This page reads your data on your own device. It uploads nothing, has no accounts, no analytics and no cookies, and makes no requests except for its own files.</p>
+      <label class="check"><input type="checkbox" id="remember"> Remember my runs and scoreboard on this device</label>
+      <button type="button" class="btn danger" id="btn-forget">Forget everything</button>
+    </div>
+  </section>
+
+  <section class="panel" id="baseline" aria-labelledby="baseline-title">
+    <details id="baseline-details">
+      <summary id="baseline-title">Count the runs from before the plugin (optional)</summary>
+      <p class="muted">The plugin only knows the runs it logged. To make the odds count every clear you have ever done, copy the <b>Personal</b> column from the in-game scoreboard. Runs the plugin logs after the time below are added on top.</p>
+      <form id="baseline-form" autocomplete="off">
+        <div class="tablewrap">
+          <table class="form-table">
+            <thead><tr><th>Delve</th><th>Completions</th><th>Best time (m:ss)</th></tr></thead>
+            <tbody id="baseline-rows"></tbody>
+          </table>
+        </div>
+        <div class="form-grid" id="baseline-uniques"></div>
+        <label class="field">Scoreboard read at <input type="datetime-local" id="baseline-when"></label>
+        <div class="actions">
+          <button type="submit" class="btn primary">Use this scoreboard</button>
+          <button type="button" class="btn" id="btn-baseline-clear">Remove it</button>
+        </div>
+        <p class="status" id="baseline-status" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+    <p class="muted" id="baseline-note"></p>
+  </section>
+
+  <div id="dashboard" hidden>
+    <div class="tiles" id="tiles"></div>
+
+    <section id="drops">
+      <h2>Chance you'd have it by now</h2>
+      <p class="muted">The share of players with your exact clears who would have each drop. Once you own a drop, its odds move on to the next copy and count from that drop.</p>
+      <div class="items" id="drop-items"></div>
+    </section>
+
+    <section id="drymometer">
+      <div class="head-row">
+        <h2>Drymometer</h2>
+        <div class="seg" role="group" aria-label="Run depth for the drymometer" data-seg="depth"></div>
+      </div>
+      <p class="lede" id="dry-lede"></p>
+      <div class="panel gauge">
+        <div class="gauge-ends"><span>Spooned</span><span>Bone dry</span></div>
+        <div class="gauge-track" id="dry-gauge" role="img"></div>
+        <div class="gauge-legend" id="dry-legend"></div>
+      </div>
+      <div class="legend" id="dry-chart-legend"></div>
+      <div class="chart" id="dry-chart"></div>
+    </section>
+
+    <section id="runs">
+      <div class="head-row">
+        <h2>Your runs</h2>
+        <span class="chip" id="runs-chip"></span>
+      </div>
+      <p class="muted" id="runs-note">Pick a run to see its breakdown. Fighting is the game's own delve timer. Downtime is everything between delves: looting, restoring and jumping down.</p>
+      <div id="runs-body">
+        <div class="tablewrap tall">
+          <table class="pickable" id="run-list">
+            <thead><tr><th>When</th><th>Outcome</th><th>Time</th><th>Chest</th><th>Supplies</th><th>Net</th><th>Unique</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <h3 class="run-title" id="run-title"></h3>
+        <div class="tiles" id="run-tiles"></div>
+        <div class="two">
+          <section>
+            <h3>Time per delve</h3>
+            <div class="legend" id="run-time-legend"></div>
+            <div class="chart" id="run-time-chart"></div>
+          </section>
+          <section>
+            <h3>Value per delve</h3>
+            <div class="legend" id="run-value-legend"></div>
+            <div class="chart" id="run-value-chart"></div>
+          </section>
+        </div>
+        <div class="tablewrap">
+          <table id="run-delves">
+            <thead><tr><th>Delve</th><th>Fighting</th><th>PB</th><th>vs PB</th><th>Downtime</th><th>Damage</th><th>Prayer</th><th>Supplies</th><th>Loot</th><th>Net</th><th>Running net</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="two">
+          <section>
+            <h3>Supplies used</h3>
+            <div class="tablewrap">
+              <table id="run-supplies">
+                <thead><tr><th>Item</th><th>Kind</th><th>Used</th><th>Cost</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+          <section>
+            <h3 id="run-chest-title">In the chest</h3>
+            <div class="tablewrap">
+              <table id="run-chest">
+                <thead><tr><th>Item</th><th>Amount</th><th>Value</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="board-section">
+      <h2>Drops board</h2>
+      <p class="muted">Expected is how many of each your clears have rolled for on average, counted from your last one.</p>
+      <div class="tablewrap">
+        <table id="board">
+          <thead><tr><th>Target</th><th>Copy</th><th>Expected</th><th>Chance</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="forward-section">
+      <div class="head-row">
+        <h2>Odds over your next 100 runs</h2>
+        <div class="seg" role="group" aria-label="What the chart counts" data-seg="mode"></div>
+        <div class="seg" role="group" aria-label="Run depth for the odds chart" data-seg="depth"></div>
+      </div>
+      <p class="muted" id="forward-note"></p>
+      <div class="legend" id="forward-legend"></div>
+      <div class="chart" id="forward-chart"></div>
+    </section>
+
+    <div class="two">
+      <section>
+        <h2>PB total for delves 1 to 7</h2>
+        <div class="chart" id="pb-chart"></div>
+      </section>
+      <section>
+        <h2>Delve 7 and 8 clears</h2>
+        <div class="legend" id="clears-legend"></div>
+        <div class="chart" id="clears-chart"></div>
+      </section>
+    </div>
+
+    <div class="two">
+      <section>
+        <h2>Personal bests</h2>
+        <div class="tablewrap">
+          <table id="pbs">
+            <thead><tr><th>Delve</th><th>PB</th><th>Change since the start</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="muted" id="pbs-note"></p>
+      </section>
+      <section>
+        <h2>Where the expected drops came from</h2>
+        <div class="tablewrap">
+          <table id="perdelve">
+            <thead><tr><th>Delve</th><th>Clears</th><th>Cloth</th><th>Eye</th><th>Treads</th><th>Pet</th><th>All uniques</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <details id="how" class="panel">
+    <summary>How the numbers are worked out</summary>
+    <p>Each delve you clear rolls that delve's unique table once. For every drop, the expected count is your clears at each delve times that delve's rate, added up: for example 1/810 per item at delve 5 and 1/630 at delve 8. Delves past 8 all roll at the delve 9 rate. The chance of having at least one is 1 − e<sup>−expected</sup>. A run that ended in a death still counts its cleared delves, because a unique shows the moment it rolls.</p>
+    <p>Loot per delve is how much the chest's own value grew. Supplies are what left your inventory, equipment and rune pouch, at the price RuneLite had at that moment; nothing is repriced later. Net is chest value less supplies, less the gravestone fee after a death.</p>
+    <p>Records that ended in neither a claim nor a death, such as walking out, are not counted.</p>
+  </details>
+
+  <footer class="muted">
+    <p>Drop rates and item names are from the <a href="https://oldschool.runescape.wiki" rel="noopener noreferrer">Old School RuneScape Wiki</a>, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">CC BY-SA</a>. Data comes from the Boss Lab plugin for <a href="https://runelite.net" rel="noopener noreferrer">RuneLite</a>.</p>
+    <p>A fan project, free and non-commercial. Not affiliated with or endorsed by Jagex. Old School RuneScape is a trademark of Jagex Ltd.</p>
+    <p id="version-line"></p>
+  </footer>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

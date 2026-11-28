@@ -1,0 +1,359 @@
+{
+ "cap": 9,
+ "cap_label": "8+",
+ "id": "doom-of-mokhaiotl",
+ "items": {
+  "11232": {
+   "category": "Loot",
+   "name": "Dragon dart tip"
+  },
+  "1149": {
+   "category": "Loot",
+   "name": "Dragon med helm"
+  },
+  "1275": {
+   "category": "Loot",
+   "name": "Rune pickaxe"
+  },
+  "13441": {
+   "category": "Food",
+   "name": "Anglerfish"
+  },
+  "1407": {
+   "category": "Loot",
+   "name": "Mystic earth staff"
+  },
+  "169": {
+   "category": "Potions",
+   "name": "Ranging potion(3)"
+  },
+  "171": {
+   "category": "Potions",
+   "name": "Ranging potion(2)"
+  },
+  "173": {
+   "category": "Potions",
+   "name": "Ranging potion(1)"
+  },
+  "2": {
+   "category": "Loot",
+   "name": "Steel cannonball"
+  },
+  "21326": {
+   "category": "Ammo",
+   "name": "Amethyst arrow"
+  },
+  "22869": {
+   "category": "Loot",
+   "name": "Celastrus seed"
+  },
+  "2313": {
+   "category": "Other",
+   "name": "Pie dish"
+  },
+  "23733": {
+   "category": "Potions",
+   "name": "Divine ranging potion(4)"
+  },
+  "23736": {
+   "category": "Potions",
+   "name": "Divine ranging potion(3)"
+  },
+  "23739": {
+   "category": "Potions",
+   "name": "Divine ranging potion(2)"
+  },
+  "23742": {
+   "category": "Potions",
+   "name": "Divine ranging potion(1)"
+  },
+  "2434": {
+   "category": "Potions",
+   "name": "Prayer potion(4)"
+  },
+  "2444": {
+   "category": "Potions",
+   "name": "Ranging potion(4)"
+  },
+  "29378": {
+   "category": "Loot",
+   "name": "Sun-kissed bones"
+  },
+  "29824": {
+   "category": "Potions",
+   "name": "Extended anti-venom+(4)"
+  },
+  "29827": {
+   "category": "Potions",
+   "name": "Extended anti-venom+(3)"
+  },
+  "29830": {
+   "category": "Potions",
+   "name": "Extended anti-venom+(2)"
+  },
+  "29833": {
+   "category": "Potions",
+   "name": "Extended anti-venom+(1)"
+  },
+  "30105": {
+   "category": "Loot",
+   "name": "Tooth half of key (moon key)"
+  },
+  "3024": {
+   "category": "Potions",
+   "name": "Super restore(4)"
+  },
+  "3026": {
+   "category": "Potions",
+   "name": "Super restore(3)"
+  },
+  "3028": {
+   "category": "Potions",
+   "name": "Super restore(2)"
+  },
+  "3030": {
+   "category": "Potions",
+   "name": "Super restore(1)"
+  },
+  "30771": {
+   "category": "Loot",
+   "name": "Aether catalyst"
+  },
+  "30900": {
+   "category": "Loot",
+   "name": "Shark lure"
+  },
+  "31088": {
+   "category": "Loot",
+   "name": "Avernic treads"
+  },
+  "31099": {
+   "category": "Loot",
+   "name": "Mokhaiotl waystone"
+  },
+  "31109": {
+   "category": "Loot",
+   "name": "Mokhaiotl cloth"
+  },
+  "31111": {
+   "category": "Loot",
+   "name": "Demon tear"
+  },
+  "31115": {
+   "category": "Loot",
+   "name": "Eye of Ayak"
+  },
+  "31130": {
+   "category": "Loot",
+   "name": "Dom"
+  },
+  "3144": {
+   "category": "Food",
+   "name": "Cooked karambwan"
+  },
+  "31650": {
+   "category": "Potions",
+   "name": "Armadyl brew(4)"
+  },
+  "383": {
+   "category": "Loot",
+   "name": "Raw shark"
+  },
+  "385": {
+   "category": "Food",
+   "name": "Shark"
+  },
+  "4087": {
+   "category": "Loot",
+   "name": "Dragon platelegs"
+  },
+  "444": {
+   "category": "Loot",
+   "name": "Gold ore"
+  },
+  "451": {
+   "category": "Loot",
+   "name": "Runite ore"
+  },
+  "453": {
+   "category": "Loot",
+   "name": "Coal"
+  },
+  "5295": {
+   "category": "Loot",
+   "name": "Ranarr seed"
+  },
+  "5317": {
+   "category": "Loot",
+   "name": "Spirit seed"
+  },
+  "554": {
+   "category": "Runes",
+   "name": "Fire rune"
+  },
+  "557": {
+   "category": "Loot",
+   "name": "Earth rune"
+  },
+  "560": {
+   "category": "Loot",
+   "name": "Death rune"
+  },
+  "562": {
+   "category": "Loot",
+   "name": "Chaos rune"
+  },
+  "565": {
+   "category": "Runes",
+   "name": "Blood rune"
+  },
+  "566": {
+   "category": "Runes",
+   "name": "Soul rune"
+  },
+  "6512": {
+   "category": "Other",
+   "name": "Unidentified item"
+  },
+  "6685": {
+   "category": "Potions",
+   "name": "Saradomin brew(4)"
+  },
+  "6687": {
+   "category": "Potions",
+   "name": "Saradomin brew(3)"
+  },
+  "6689": {
+   "category": "Potions",
+   "name": "Saradomin brew(2)"
+  },
+  "6691": {
+   "category": "Potions",
+   "name": "Saradomin brew(1)"
+  },
+  "7218": {
+   "category": "Food",
+   "name": "Summer pie"
+  },
+  "7220": {
+   "category": "Food",
+   "name": "Half a summer pie"
+  },
+  "8013": {
+   "category": "Other",
+   "name": "Teleport to house"
+  },
+  "9342": {
+   "category": "Loot",
+   "name": "Onyx bolts"
+  }
+ },
+ "legacy": {
+  "as_of": "2026-11-23",
+  "bracelet_m": 15.0,
+  "commons_m": {
+   "5": 0.226,
+   "6": 0.29,
+   "7": 0.358,
+   "8": 0.429,
+   "9": 0.501,
+   "10": 0.574
+  },
+  "default_cycle_minutes": 15.0,
+  "demon_tear_gp": 281,
+  "depths": [
+   {
+    "depth": 8,
+    "minutes_offset": 0.0
+   },
+   {
+    "depth": 7,
+    "minutes_offset": -2.5
+   },
+   {
+    "depth": 9,
+    "minutes_offset": 3.5
+   },
+   {
+    "depth": 10,
+    "minutes_offset": 7.0
+   }
+  ],
+  "eye_m": 33.4,
+  "gauntlets_m": 56.38,
+  "ge_tax_cap_m": 5.0,
+  "ge_tax_rate": 0.02,
+  "supplies_m": 0.07,
+  "tears_qty": 10000,
+  "treads_m": 145.0
+ },
+ "licence": "Drop rates and item names from the Old School RuneScape Wiki, CC BY-SA.",
+ "name": "Doom of Mokhaiotl",
+ "unique_ids": {
+  "31088": "treads",
+  "31109": "cloth",
+  "31113": "eye",
+  "31115": "eye",
+  "31130": "pet"
+ },
+ "uniques": [
+  {
+   "is_pet": false,
+   "key": "cloth",
+   "min_boundary": 2,
+   "name": "Mokhaiotl cloth",
+   "rates": {
+    "2": 2500,
+    "3": 2000,
+    "4": 1350,
+    "5": 810,
+    "6": 765,
+    "7": 720,
+    "8": 630,
+    "9": 540
+   }
+  },
+  {
+   "is_pet": false,
+   "key": "eye",
+   "min_boundary": 3,
+   "name": "Eye of Ayak",
+   "rates": {
+    "3": 2000,
+    "4": 1350,
+    "5": 810,
+    "6": 765,
+    "7": 720,
+    "8": 630,
+    "9": 540
+   }
+  },
+  {
+   "is_pet": false,
+   "key": "treads",
+   "min_boundary": 4,
+   "name": "Avernic treads",
+   "rates": {
+    "4": 1350,
+    "5": 810,
+    "6": 765,
+    "7": 720,
+    "8": 630,
+    "9": 540
+   }
+  },
+  {
+   "is_pet": true,
+   "key": "pet",
+   "min_boundary": 6,
+   "name": "Dom",
+   "rates": {
+    "6": 1000,
+    "7": 750,
+    "8": 500,
+    "9": 250
+   }
+  }
+ ],
+ "version": "2026-11-26"
+}
