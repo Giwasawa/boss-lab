@@ -27,7 +27,9 @@ def build(baseline, tables, records):
     counted = sorted((r for r in records
                       if r.get("outcome") in ("claim", "death") and r.get("boundaries")),
                      key=lambda r: r["started_at"])
+    earlier = []
     if baseline:
+        earlier = [r["run_id"] for r in counted if r["ended_at"] <= baseline["as_of"]]
         counted = [r for r in counted if r["ended_at"] > baseline["as_of"]]
         c = [int(x) for x in baseline["c"]]
         c8p = int(baseline.get("c8p") or 0)
@@ -45,6 +47,19 @@ def build(baseline, tables, records):
     uniques = []
     for u in (baseline or {}).get("uniques") or []:
         uniques.append({"item": u["item"], "when": start_when, "delve": u.get("delve")})
+    # A drop the plugin logged before the baseline is owned too, whether or not the
+    # player typed it in. It is added unless the typed count already covers it, so
+    # one drop is never counted twice.
+    typed = {}
+    for u in uniques:
+        typed[u["item"]] = typed.get(u["item"], 0) + 1
+    seen = {}
+    for u in tables["run_uniques"]:
+        if u["run_id"] not in earlier:
+            continue
+        seen[u["key"]] = seen.get(u["key"], 0) + 1
+        if seen[u["key"]] > typed.get(u["key"], 0):
+            uniques.append({"item": u["key"], "when": start_when, "delve": u["delve"]})
 
     # A delve's best is the fastest of: the baseline, the player's own logged fights,
     # and the best the game itself reported on the kill line.

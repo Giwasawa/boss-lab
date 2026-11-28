@@ -11,7 +11,9 @@ export function buildHistory(baseline, tables, records) {
     .slice()
     .sort((a, b) => (a.started_at < b.started_at ? -1 : a.started_at > b.started_at ? 1 : 0));
   let c, c8p, pb, startWhen, note;
+  const earlier = new Set();
   if (baseline) {
+    for (const r of counted) if (r.ended_at <= baseline.as_of) earlier.add(r.run_id);
     counted = counted.filter((r) => r.ended_at > baseline.as_of);
     c = baseline.c.map((x) => Math.trunc(Number(x)));
     c8p = Math.trunc(Number(baseline.c8p || 0));
@@ -35,6 +37,17 @@ export function buildHistory(baseline, tables, records) {
   const uniques = [];
   for (const u of (baseline && baseline.uniques) || []) {
     uniques.push({ item: u.item, when: startWhen, delve: u.delve === undefined ? null : u.delve });
+  }
+  // A drop the plugin logged before the baseline is owned too, whether or not the
+  // player typed it in. It is added unless the typed count already covers it, so one
+  // drop is never counted twice.
+  const typed = {};
+  for (const u of uniques) typed[u.item] = (typed[u.item] || 0) + 1;
+  const seen = {};
+  for (const u of tables.run_uniques) {
+    if (!earlier.has(u.run_id)) continue;
+    seen[u.key] = (seen[u.key] || 0) + 1;
+    if (seen[u.key] > (typed[u.key] || 0)) uniques.push({ item: u.key, when: startWhen, delve: u.delve });
   }
 
   const fights = new Map();

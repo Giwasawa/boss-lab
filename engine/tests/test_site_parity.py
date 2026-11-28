@@ -76,6 +76,10 @@ class TestSiteParity(unittest.TestCase):
         self.assertTrue(any(s["full_run_new_pb"] for s in summaries))
         self.assertTrue(any(s["unique"] for s in summaries))
         self.assertTrue(any(c["import"]["totals"][0]["skipped"] for c in self.python))
+        late = next(c for c in self.python if c["name"].startswith("a scoreboard read after every run"))
+        owned = sorted(u["item"] for u in late["history"]["uniques"])
+        self.assertEqual(["cloth", "pet"], owned,
+                         "a drop logged before the baseline counts once; a typed one is not doubled")
         versions = {s["plugin_version"] for s in summaries}
         self.assertTrue({"0.2.1", "0.3.0", "0.3.1"} <= versions, versions)
 
