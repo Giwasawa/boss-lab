@@ -27,6 +27,8 @@ body { margin: 0; background: var(--rs-bg); color: var(--rs-text); font-family: 
 h1 { font-weight: 700; font-size: 2.1rem; margin: 0; color: var(--rs-gold); text-shadow: 2px 2px 0 #000; }
 h2 { font-size: 1.35rem; font-weight: 700; margin: 0; color: var(--rs-gold); text-wrap: balance; }
 h3 { font-weight: 700; color: var(--rs-yellow); margin: 0; font-size: 1.1rem; }
+h1 { display: flex; align-items: center; gap: var(--gap-md); }
+.logo { width: 48px; height: 48px; image-rendering: pixelated; flex: none; filter: drop-shadow(2px 2px 0 #000); }
 p { margin: 0; }
 .lede { margin-top: var(--gap-sm); max-width: 70ch; line-height: 1.55; }
 .lede b, .steps b { color: var(--rs-yellow); }

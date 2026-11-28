@@ -51,6 +51,12 @@ function say(text, bad) {
 
 const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
 
+/** "first start to last start" of a batch, so a stale or cut-off paste is obvious. */
+function span(records) {
+  const times = records.map((r) => r.started_at).sort();
+  return times.length > 1 ? when(times[0]) + ' to ' + when(times[times.length - 1]) : when(times[0]);
+}
+
 // ---------------------------------------------------------------- storage
 function remembering() {
   return $('remember').checked;
@@ -208,7 +214,7 @@ function takeTexts(texts, opts) {
   const isRun = (r) => (r.outcome === 'claim' || r.outcome === 'death') && r.boundaries.length;
   const runs = state.records.filter(isRun).length;
   let msg = sample ? 'Showing invented sample runs. Paste your own data to replace them.'
-    : 'Read ' + plural(incoming.length, 'record') + ', ' + added + ' new. Now showing ' + plural(runs, 'run')
+    : 'Read ' + plural(incoming.length, 'record') + ' (' + span(incoming) + '), ' + added + ' new. Now showing ' + plural(runs, 'run')
       + (state.records.length - runs ? ', with ' + plural(state.records.length - runs, 'record') + ' not counted as runs (listed under Your runs).' : '.');
   if (refused) msg += ' ' + plural(refused, 'line') + ' skipped as not run records.';
   say(msg, false);
@@ -288,8 +294,15 @@ function compute() {
 }
 
 function refresh() {
-  state.view = compute();
-  render();
+  // If anything in the data trips the sums or the drawing, say so. A silent failure
+  // would leave the old figures on screen looking as if the new data were in them.
+  try {
+    state.view = compute();
+    render();
+  } catch (e) {
+    say('Something in this data could not be worked out, so what is shown may be out of date. Detail: '
+      + String(e && e.message ? e.message : e).slice(0, 160), true);
+  }
 }
 
 // ---------------------------------------------------------------- drawing

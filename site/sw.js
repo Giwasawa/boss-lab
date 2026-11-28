@@ -5,7 +5,7 @@
 // network first so a new version shows up straight away, and fall back to the cache
 // when there is no connection.
 
-const CACHE = 'boss-lab-site-v3';
+const CACHE = 'boss-lab-site-v4';
 const FILES = [
   './',
   'index.html',
@@ -24,6 +24,8 @@ const FILES = [
   'sample/doom-of-mokhaiotl.txt',
   'fonts/NoobSans-Regular.ttf',
   'fonts/NoobSans-Bold.ttf',
+  'img/logo.png',
+  'img/logo-16.png',
   'img/cloth.png',
   'img/eye.png',
   'img/treads.png',

@@ -1,4 +1,7 @@
-The images in this folder are not covered by this repository's BSD licence.
+logo.png and logo-16.png are the Boss Lab plugin's own icon, made for this project,
+and are covered by this repository's licence like the rest of it.
+
+The other images in this folder are not covered by this repository's BSD licence.
 
 They are item and monster images from Old School RuneScape, copied from the
 Old School RuneScape Wiki (https://oldschool.runescape.wiki) and scaled down:
