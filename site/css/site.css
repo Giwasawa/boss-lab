@@ -1,11 +1,14 @@
 /* Old School RuneScape interface look: dark stone panels, bevelled edges, gold and
    yellow text with a hard black shadow. One dark look, no theme switch.
-   No web fonts: the page loads nothing but its own files. */
+   The font is Noob Sans, made for this project and served from this site: the page
+   loads nothing but its own files. */
+@font-face { font-family: "Noob Sans"; src: url("../fonts/NoobSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noob Sans"; src: url("../fonts/NoobSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
 :root {
   --rs-bg: #1b1712; --rs-stone: #3e3529; --rs-stone-2: #4a4134; --rs-edge-lo: #14110d; --rs-edge-hi: #6b5f4c;
   --rs-text: #e8dcc0; --rs-muted: #b3a280; --rs-gold: #ff981f; --rs-yellow: #ffe139;
   --rs-green: #3fd13f; --rs-red: #e0442a; --rs-cyan: #3cd5e0; --rs-grey: #5a4e3e;
-  --rs-font: "Trebuchet MS", Verdana, "Segoe UI", sans-serif;
+  --rs-font: "Noob Sans", "Trebuchet MS", Verdana, "Segoe UI", sans-serif;
   --gap-xs: 4px; --gap-sm: 8px; --gap-md: 12px; --gap-lg: 20px; --gap-xl: 28px;
   color-scheme: dark;
 }

@@ -23,8 +23,8 @@ everything" removes it.
 The page is built to hold to that:
 
 - a Content-Security-Policy that allows only the page's own files
-- no libraries, fonts or images from other sites: the charts are drawn by hand and the
-  icons are served from here
+- no libraries, fonts or images from other sites: the charts are drawn by hand, and the
+  font and icons are served from here
 - pasted data is parsed line by line, checked field by field, and written to the page
   as text only
 
